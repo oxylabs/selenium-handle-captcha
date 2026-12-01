@@ -112,9 +112,9 @@ import requests
 
 ### Step 2 - Get Web Unblocker credentials
 
-[<u>Create an account</u>](https://dashboard.oxylabs.io/en/) to get the Web Unblocker credentials. Within a few
-clicks, you can sign up and get a **1-week free trial** to develop and
-thoroughly test the solution.
+[<u>Create an account</u>](https://dashboard.oxylabs.io/en/) to get the Web Unblocker credentials.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 ### Step 3 - Prepare Web Unblocker
 

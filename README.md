@@ -112,7 +112,7 @@ import requests
 
 ### Step 2 - Get Web Unblocker credentials
 
-[<u>Create an account</u>](https://dashboard.oxylabs.io/en/) to get the Web Unblocker credentials.
+[<u>Create an account</u>](https://dashboard.oxylabs.io/en/?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877) to get the Web Unblocker credentials.
 
 To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 

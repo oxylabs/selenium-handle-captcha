@@ -10,16 +10,22 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
-- [Handle CAPTCHA with Selenium and Python](#bypass-captcha-with-selenium-and-python)
+- [What is CAPTCHA handling with Selenium?](#what-is-captcha-handling-with-selenium)
+- [Handle CAPTCHA with Selenium and Python](#handle-captcha-with-selenium-and-python)
   * [**Step 1 - Install dependencies**](#step-1---install-dependencies)
   * [**Step 2 - Import libraries**](#step-2---import-libraries)
   * [**Step 3 - Navigate to webpage**](#step-3---navigate-to-webpage)
   * [**Step 4 - Take a screenshot**](#step-4---take-a-screenshot)
-- [**Handle CAPTCHA with Web Unblocker**](#bypass-captcha-with-web-unblocker)
+- [**Handle CAPTCHA with Web Unblocker**](#handle-captcha-with-web-unblocker)
   * [**Step 1 - Import libraries**](#step-1---import-libraries)
   * [**Step 2 - Get Web Unblocker credentials**](#step-2---get-web-unblocker-credentials)
   * [**Step 3 - Prepare Web Unblocker**](#step-3---prepare-web-unblocker)
   * [**Step 4 - Fetch content**](#step-4---fetch-content)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 In this tutorial, you’ll learn how to handle CAPTCHA tests in Selenium
 and Python using
@@ -29,11 +35,23 @@ Unblocker</u>](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_m
 [<u>full blog post</u>](https://oxylabs.io/blog/selenium-bypass-captcha?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877)
 for more details and tips.
 
+## What is CAPTCHA handling with Selenium?
+
+[Selenium](https://www.selenium.dev/) drives a real browser from Python. CAPTCHA handling
+here means two related things: presenting a browser environment that does not read as automated,
+so a challenge is served less often, and having a route that still works when one appears.
+
+The first half of this guide uses `undetected-chromedriver`, a drop-in ChromeDriver
+replacement that adjusts the browser parameters Selenium would otherwise expose. The second
+half uses [Oxylabs' Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877), where request handling is managed for you and your
+script receives the finished HTML. Neither approach solves a challenge
+presented to a human user; the aim is reliable access to public pages.
+
 ## Handle CAPTCHA with Selenium and Python
 
 The first step is to install Python if you haven't installed it already.
 You can download it from the [<u>official
-website</u>](https://python.org/download). Download the latest version
+website</u>](https://www.python.org/downloads/). Download the latest version
 or a version greater than 3.6; otherwise, undetected-chromedriver won’t
 work properly.
 
@@ -114,7 +132,6 @@ import requests
 
 [<u>Create an account</u>](https://dashboard.oxylabs.io/en/?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877) to get the Web Unblocker credentials.
 
-To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 ### Step 3 - Prepare Web Unblocker
 
@@ -157,3 +174,54 @@ parse using the [<u>Custom
 Parser</u>](https://developers.oxylabs.io/products/web-scraper-api/features/custom-parser?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877).
 Web Unblocker also renders JavaScript for you, so you can use this
 method for dynamic websites as well.
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Rendered page collection | Pages that need JavaScript to run before their content exists |
+| Screenshot capture | A visual record of what the browser received, used to check the result |
+| Managed browser environment | `undetected-chromedriver`, and what it changes about a Selenium session |
+| Managed request handling | Web Unblocker, where access handling is the service's job rather than your script's |
+| Dynamic site access | JavaScript rendering performed for you, so the response is the finished page |
+| Comparing the two approaches | The same target fetched both ways, so the trade-off is visible |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What does `undetected-chromedriver` change?
+
+It patches the ChromeDriver binary and the launch flags so the browser profile matches an ordinary Chrome session more closely. It is a drop-in replacement for `webdriver.Chrome`, so the rest of your Selenium code is unchanged.
+
+### When should I use Web Unblocker instead?
+
+When you would rather not maintain the browser layer at all. Web Unblocker takes a URL and returns rendered HTML, handling proxy selection, browser parameters and retries itself. See its [documentation](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877).
+
+### Why is `verify=False` in the Web Unblocker example?
+
+Web Unblocker terminates TLS and presents its own certificate. The example skips verification to keep it short; in production, install the Oxylabs certificate and leave verification enabled.
+
+### Can I parse the result without Beautiful Soup?
+
+Yes. The response is ordinary HTML, so any parser works — or use the [Custom Parser](https://developers.oxylabs.io/products/web-scraper-api/features/custom-parser?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877) to have the parsing done server-side.
+
+## Learn more
+
+- [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877) and its [documentation](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877)
+- [Handling CAPTCHA with Playwright](https://github.com/oxylabs/playwright-captcha) — the same guide for Playwright
+- [Web scraping with Selenium](https://github.com/oxylabs/Web-Scraping-With-Selenium)
+- [Pricing](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877)
+- [Oxylabs documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=selenium-handle-captcha&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
